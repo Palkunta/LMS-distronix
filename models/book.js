@@ -26,6 +26,11 @@ module.exports = (sequelize, DataTypes) => {
   }, {
     sequelize,
     modelName: 'Book',
+    tableName: 'books',
+    underscored:true,
+    timestamps:false
   });
   return Book;
 };
+
+

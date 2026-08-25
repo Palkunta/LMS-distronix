@@ -17,6 +17,10 @@ module.exports = (sequelize, DataTypes) => {
       Record.belongsTo(models.BookCopy, {
         foreignKey: 'book_copy_id'
       });
+
+      Record.hasMany(models.Payment, {
+        foreignKey:'record_id'
+      });
     }
   }
   Record.init({
@@ -25,10 +29,14 @@ module.exports = (sequelize, DataTypes) => {
     borrow_date: DataTypes.DATE,
     due_date: DataTypes.DATE,
     return_date: DataTypes.DATE,
-    status: DataTypes.STRING
+    status: DataTypes.STRING,
+    fine_amount : DataTypes.DECIMAL(10,2)
   }, {
     sequelize,
     modelName: 'Record',
+    tableName: 'records',
+    underscored: true ,
+    timestamps : false
   });
   return Record;
 };

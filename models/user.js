@@ -16,6 +16,12 @@ module.exports = (sequelize, DataTypes) => {
       User.hasMany(models.Record, {
         foreignKey : 'user_id'
       });
+      User.hasMany(models.LoginLog, {
+        foreignKey : 'user_id'
+      });
+      User.hasMany(models.RefreshToken, {
+          foreignKey: 'user_id'
+      });
     }
   }
   User.init({
@@ -28,6 +34,9 @@ module.exports = (sequelize, DataTypes) => {
   }, {
     sequelize,
     modelName: 'User',
+    tableName : 'users',
+    underscored : true ,
+    timestamps : false
   });
   return User;
 };
